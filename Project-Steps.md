@@ -72,4 +72,43 @@ Replace the reference to `SourcesList` in the React code with `AuthorsWithData` 
 
 Now that you have the data in `SourcesList` (as `props.articleData`), display the data dynamically on the site.
 
-4. 
+4. Next, you want to make the authors clickable, and display JSON data of the specific author on a new page.
+- First, create a new component in `features/AuthorPage/AuthorInfoTemplate.jsx`, and put this inside it:
+```js
+import React from "react"
+import Consumer from "fusion:consumer"
+
+
+@Consumer
+class AuthorInfoTemplate extends React.Component {
+	render() {
+		return (
+			<div>{JSON.stringify(this.props.globalContent)}</div>
+		)
+	}
+}
+
+export default AuthorInfoTemplate;
+```
+
+We have to use a class component here, because it supports the `@Consumer` tag, which is required for our component to receive data from a resolver.
+
+On pagebuilder, go to the templates tab, and create a new template with this component as the only block on the page.
+
+- Next, we need to create a content source to give us the data associated with an author based on their first, middle, and last name. Use the content source you created earlier, content sources from the site, and the Arc author API documentation](https://spectator.arcpublishing.com/alc/docs/swagger/?url=./arc-products/authors.json) as references to create this.
+
+- Create a resolver to connect the content source and the template. 
+
+Use this regex string: `^/authors/([\w.]*)(?:.?-)*([\w.]*)-(?:.?-)?(\w*)/`
+
+As default content source, select the content source you just created.
+
+For each variable, choose the pattern option, and 1, 2, and 3 respectively for the first, middle, and last name.
+
+For template, select the template you just created for the author page.
+
+5. Finally, make each author name on the homepage dynamically link to the template page in the format `/authors/firstname-middlename-lastname` or `/authors/firstname-lastname`. You can accomplish this with some simple string concatenation.
+
+Now, you should be able to see author data on the homepage, and click on each author to see more detailed information about them.
+
+## 🎉 You are done!
