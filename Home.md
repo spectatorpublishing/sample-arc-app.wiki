@@ -11,9 +11,9 @@ Welcome to the sample-arc-app wiki!
 **Solution**: Added a user file under the mocks directory with the info provided in the README
 ***
 
-**Issue**: 
+**Issue**: When creating Author Info template, I got the error "Experimental support for decorators is a feature that is subject to change in a future release. Set the ‘experimentalDecorators’ option to remove this warning." This caused me to only be able to see 404 as a content source for my Author Info Template on Arc, but after I fixed this warning, I was able to add the correct source. (From Chase)
 
-**Solution**:
+**Solution**: On VSCode, go to preferences>settings. In settings, you just search 'experiemental' and the option to enable experimental decorators should be the first thing.
 
 
 
