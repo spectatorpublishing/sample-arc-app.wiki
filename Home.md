@@ -15,5 +15,7 @@ Welcome to the sample-arc-app wiki!
 
 **Solution**: On VSCode, go to preferences>settings. In settings, you just search 'experiemental' and the option to enable experimental decorators should be the first thing.
 
+**Issue**: When clicking "View", instead of seeing the author info, you get the error message 'Could not resolve authors/First-Last'. 
 
+**Solution**: Made sure that Last Name is set to 3 and not 2 under the Content Source on your resolver. Alternatively, you can change the regex to not map middle names.
 
